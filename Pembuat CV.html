@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pembuat CV dengan AI</title>
+<meta name="claude:search" content="Aplikasi pembuat CV atau resume berbahasa Indonesia. Pengguna mengisi data, AI memperbaiki ejaan dan kalimat, lalu hasilnya terlihat di pratinjau kertas yang bisa diekspor ke PDF.">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9edf2;--card:#fff;--ink:#172033;--muted:#566176;--line:#c3cbd8;--pen:#b3243b;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141a26;--card:#1e2636;--ink:#e8ecf4;--muted:#a5b0c4;--line:#3a465d;--pen:#ff8395;--on:#2a0a11}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141a26;--card:#1e2636;--ink:#e8ecf4;--muted:#a5b0c4;--line:#3a465d;--pen:#ff8395;--on:#2a0a11}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 'Public Sans',system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+h1{font:700 21px/1.2 'Source Serif 4',Georgia,serif;margin:0 0 4px}
+p{margin:0 0 10px}
+label{display:block;font-weight:600;margin-top:12px}
+input,textarea,select{width:100%;margin-top:4px;padding:10px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px}
+button{font:600 13px 'Public Sans',system-ui,sans-serif;padding:11px 16px;border-radius:6px;border:1px solid var(--pen);background:var(--pen);color:var(--on);margin:12px 8px 0 0;cursor:pointer}
+button.alt{background:transparent;color:var(--pen)}
+button:disabled{opacity:.5}
+#fields h2{font:700 15px 'Source Serif 4',Georgia,serif;margin:22px 0 0;border-bottom:1px solid var(--line)}
+#status{margin-top:12px;color:var(--muted)}
+#notes li{color:var(--pen)}
+#cv{background:#fff;color:#1b1f27;padding:32px 28px;min-height:520px;font:11px/1.45 'Source Serif 4',Georgia,serif;overflow-wrap:anywhere}
+#cv h2{font-size:17px;margin:0;line-height:1.2}
+#cv h3{font-size:15px;margin:18px 0 6px;border-bottom:1.5px solid #1b1f27}
+#cv div{white-space:pre-wrap}
+#cv img{float:right;width:75px;height:100px;margin:0 0 12px 16px}
+#cv h3{clear:both}
+#cv{position:relative;isolation:isolate;font-family:'Public Sans',system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#cv::before,#cv::after{content:'';position:absolute;z-index:-1;width:110px;height:150px;background:radial-gradient(#b5b5b5 2.5px,transparent 3px) 0 0/9px 9px}
+#cv::before{top:0;right:0;clip-path:ellipse(100% 80% at 100% 0)}
+#cv::after{bottom:0;left:0;clip-path:ellipse(45% 100% at 0 70%)}
+#cv h2{font-weight:800;text-transform:uppercase;margin-bottom:10px}
+#cv h3{text-transform:uppercase;border:0;font-size:12px;margin:14px 0 4px}
+#cv dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2px 10px;margin:0}
+#cv dt{font-weight:600}#cv dd{margin:0}
+#cv p{display:flex;justify-content:space-between;gap:12px;margin:0}
+#cv p span+span{white-space:nowrap}
+#cv img{border-radius:8px;position:relative}
+#cv.gelombang::before,#cv.gelombang::after{background:#b9d0ec;clip-path:none;width:150px;height:90px}
+#cv.gelombang::before{border-radius:0 0 0 100%}#cv.gelombang::after{border-radius:0 100% 0 0;width:70px;height:120px}
+#cv.geometris::before,#cv.geometris::after{background:linear-gradient(135deg,#26364f 50%,#d9a441 50%);width:100px;height:100px}
+#cv.geometris::before{clip-path:polygon(0 0,100% 0,100% 100%)}#cv.geometris::after{clip-path:polygon(0 30%,70% 100%,0 100%)}
+#cv.polos::before,#cv.polos::after{display:none}
+#cv{padding-bottom:140px}
+@media print{body{background:#fff}main{display:block;padding:0}#form{display:none}#cv{padding:0}:root{padding:0}}
+@page{size:A4;margin:0}
+@media print{
+html,body{margin:0;background:#fff}
+#cv{width:210mm;min-height:296mm;padding:18mm 20mm;font-size:11pt;line-height:1.5;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#cv h2{font-size:20pt}
+#cv h3{font-size:12pt;margin:6mm 0 2mm;break-after:avoid}
+#cv img{width:30mm;height:40mm;margin:0 0 5mm 6mm}
+#cv::before,#cv::after{width:32mm;height:45mm}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="form">
+<h1>Pembuat CV</h1>
+<p>Tulis seadanya saja. AI akan merapikan ejaan dan kalimatnya.</p>
+<label>Pas foto (dipotong otomatis 3×4)<input type="file" id="foto" accept="image/*"></label>
+<button id="nofoto" class="alt">Hapus foto</button>
+<label>Format CV<select id="format"><option value="formal">Formal (disarankan untuk HRD)</option><option value="riwayat">Riwayat Hidup</option></select></label>
+<label>Hiasan<select id="hias"><option value="titik">Titik-titik</option><option value="gelombang">Lengkung biru</option><option value="geometris">Geometris</option><option value="polos">Polos</option></select></label>
+<div id="fields"></div>
+<button id="fix">Perbaiki CV dengan AI</button>
+<button id="undo" class="alt" hidden>Kembalikan tulisan saya</button>
+<button id="clear" class="alt">Kosongkan</button>
+<div id="status" role="status"></div>
+<ul id="notes"></ul>
+<p style="color:var(--muted);margin-top:12px">Untuk menyimpan PDF, pakai menu Export → PDF di halaman ini. Isi CV dikirim ke Claude hanya saat tombol perbaiki ditekan.</p>
+</section>
+<article id="cv" aria-label="Pratinjau CV"></article>
+</main>
+<script>
+const F=[['nama','Nama lengkap',0,'Data diri'],['posisi','Posisi yang dilamar'],['ttl','Tempat, tanggal lahir'],['jk','Jenis kelamin'],['agama','Agama (boleh kosong)'],['kontak','No. HP / WhatsApp'],['email','Email'],['alamat','Alamat'],['profil','Tentang saya (boleh kosong, disusun AI)',3],['pendidikan','Sekolah / kampus, jurusan, tahun, nilai',4,'Data sekolah'],['pengalaman','Kerja / magang: tempat, tahun, tugas',5,'Pengalaman'],['organisasi','Organisasi dan kegiatan',3],['keahlian','Keahlian',3,'Lain-lain'],['sertifikat','Sertifikat dan prestasi',3],['bahasa','Bahasa',2]];
+const $=id=>document.getElementById(id);
+let data={},before=null,busy=false;
+try{data=JSON.parse(localStorage.getItem('cv')||'{}')||{}}catch(e){}
+F.forEach(([k,t,r,g])=>{if(g)$('fields').append(el('h2',g));const l=document.createElement('label');l.textContent=t;const i=document.createElement(r?'textarea':'input');if(r)i.rows=r;i.id=k;i.oninput=()=>{data[k]=i.value;draw();save()};l.append(i);$('fields').append(l)});
+function save(){try{localStorage.setItem('cv',JSON.stringify(data))}catch(e){}}
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function draw(){const c=$('cv');c.replaceChildren();c.className=data.hias||'polos';$('hias').value=c.className;$('format').value=data.format||'formal';
+if(data.foto&&data.foto.startsWith('data:image/')){const p=el('img','');p.src=data.foto;p.alt='Pas foto';c.append(p)}
+if(data.format!=='riwayat'){c.append(el('h2',data.nama||'Nama Anda'));
+if(data.posisi)c.append(el('div',data.posisi));
+c.append(el('div',['kontak','email','alamat'].map(k=>data[k]).filter(Boolean).join(' | ')));
+c.append(el('div',[['ttl','Lahir'],['jk','Jenis kelamin'],['agama','Agama']].filter(([k])=>data[k]).map(([k,t])=>t+': '+data[k]).join(' | ')));
+[['profil','Profil'],['pengalaman','Pengalaman kerja'],['pendidikan','Pendidikan'],['keahlian','Keahlian'],['organisasi','Organisasi'],['sertifikat','Sertifikat dan prestasi'],['bahasa','Bahasa']].forEach(([k,t])=>{if(data[k])c.append(el('h3',t),el('div',data[k]))});return}
+c.append(el('h2','Riwayat Hidup'));
+if(data.profil)c.append(el('div',data.profil));
+if(data.posisi)c.append(el('div','Posisi dilamar: '+data.posisi));
+c.append(el('h3','Data pribadi'));
+const dl=el('dl','');[['nama','Nama'],['ttl','Tempat, tanggal lahir'],['jk','Jenis kelamin'],['agama','Agama'],['alamat','Alamat'],['kontak','Nomor telepon'],['email','Email']].forEach(([k,t])=>{if(data[k])dl.append(el('dt',t),el('dd',': '+data[k]))});c.append(dl);
+if(data.pendidikan){c.append(el('h3','Riwayat pendidikan'));data.pendidikan.split('\n').filter(x=>x.trim()).forEach(x=>{const m=x.match(/^(.*?)[\s|,:(]*((?:19|20)\d\d\s*[-–]\s*(?:(?:19|20)\d\d|sekarang))\)?\s*$/i),r=el('p','');r.append(el('span',m?m[1]:x),el('span',m?m[2]:''));c.append(r)})}
+[['pengalaman','Pengalaman'],['organisasi','Organisasi'],['keahlian','Keterampilan'],['sertifikat','Sertifikat dan prestasi'],['bahasa','Bahasa']].forEach(([k,t])=>{if(data[k])c.append(el('h3',t),el('div',data[k]))})}
+function fill(){F.forEach(([k])=>$(k).value=data[k]||'');draw()}
+function lock(v){busy=v;['fix','undo','clear',...F.map(f=>f[0])].forEach(i=>$(i).disabled=v)}
+let sample=null;
+const ready=(window.claude?window.claude.use('sample'):Promise.resolve(null)).then(s=>sample=s).catch(()=>{});
+$('fix').onclick=async()=>{
+if(busy)return;
+if(!F.some(([k])=>(data[k]||'').trim())){$('status').textContent='Isi dulu minimal satu kolom.';return}
+lock(true);$('status').textContent='AI sedang membaca CV Anda…';$('notes').replaceChildren();
+await ready;
+if(!sample){$('status').textContent='AI tidak tersedia di tampilan ini. Buka halaman lewat claude.ai dalam keadaan sudah masuk.';lock(false);return}
+try{
+const r=await sample.json('Anda editor CV profesional. Perbaiki ejaan, tata bahasa, dan kalimat agar ringkas, profesional, dan sesuai posisi yang dilamar. Pakai bahasa yang sama dengan isian. JANGAN mengarang fakta, angka, perusahaan, atau keahlian. Jika profil kosong, susun 2-3 kalimat hanya dari data yang ada. Kolom lain yang kosong tetap kosong. Nama, tanggal lahir, nomor, email, dan alamat jangan diubah isinya. Urutkan pendidikan dan pengalaman dari yang terbaru. Pendidikan ditulis satu sekolah per baris dengan tahun di akhir baris. Pengalaman dan organisasi ditulis sebagai poin diawali "• ". Balas hanya JSON: {"cv":{'+F.map(f=>'"'+f[0]+'":string').join(',')+'},"saran":[maksimal 4 string berbahasa Indonesia tentang informasi yang sebaiknya ditambahkan]}. Data CV:\n'+JSON.stringify({...data,foto:undefined}),{cache:false});
+if(!r||!r.cv)throw new Error();
+before={...data};
+F.forEach(([k])=>{if((k==='profil'||(before[k]||'').trim())&&typeof r.cv[k]==='string'&&r.cv[k].trim())data[k]=r.cv[k]});
+fill();save();
+(Array.isArray(r.saran)?r.saran:[]).slice(0,4).forEach(s=>$('notes').append(el('li',String(s))));
+$('undo').hidden=false;$('status').textContent='Selesai. Cek lagi hasilnya, pastikan semuanya benar.';
+}catch(e){$('status').textContent=e&&e.code==='rate_limited'?'Terlalu sering. Tunggu sebentar lalu coba lagi.':'Belum berhasil diperbaiki. Tulisan Anda aman, silakan coba lagi.'}
+lock(false)};
+$('undo').onclick=()=>{data={...before,foto:data.foto,hias:data.hias,format:data.format};fill();save();$('undo').hidden=true;$('notes').replaceChildren();$('status').textContent='Tulisan asli dikembalikan.'};
+let sure=false;
+$('clear').onclick=()=>{if(!sure){sure=true;$('clear').textContent='Tekan lagi untuk menghapus';setTimeout(()=>{sure=false;$('clear').textContent='Kosongkan'},3000);return}
+data={};$('foto').value='';fill();save();$('notes').replaceChildren();$('undo').hidden=true;$('status').textContent=''};
+$('foto').onchange=async()=>{const f=$('foto').files[0];if(!f)return;
+try{const url=URL.createObjectURL(f),m=new Image();m.src=url;await m.decode();
+const k=document.createElement('canvas');k.width=300;k.height=400;
+const s=Math.max(300/m.width,400/m.height),w=m.width*s,h=m.height*s;
+k.getContext('2d').drawImage(m,(300-w)/2,(400-h)/2,w,h);URL.revokeObjectURL(url);
+data.foto=k.toDataURL('image/jpeg',.85);draw();save();$('status').textContent='Foto ditambahkan.'}
+catch(e){$('status').textContent='Foto tidak bisa dibaca. Coba file JPG atau PNG.'}};
+$('nofoto').onclick=()=>{delete data.foto;$('foto').value='';draw();save()};
+$('format').onchange=()=>{data.format=$('format').value;draw();save()};
+$('hias').onchange=()=>{data.hias=$('hias').value;draw();save()};
+fill();
+</script>
+</body>
+</html>
